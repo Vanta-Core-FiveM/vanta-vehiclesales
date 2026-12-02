@@ -1,0 +1,29 @@
+/* vanta-vehiclesales: the sell page and the contracts. Components and colours come from vanta.css. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; font-family: var(--v-font); color: var(--v-text); }
+.is-hidden { display: none !important; }
+button, input, textarea { font-family: inherit; }
+
+.page { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.35); }
+.page__card { width: 460px; max-width: calc(100vw - 32px); max-height: 86vh; overflow: auto; padding: 18px; background: rgba(10, 11, 15, 0.94); animation: pop 0.2s var(--v-ease) both; }
+.page__head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+.page__head h2 { margin: 2px 0 0; }
+.page__close { width: 28px; height: 28px; border: 0; border-radius: 8px; cursor: pointer; color: var(--v-text-2); background: rgba(255, 255, 255, 0.06); font: 700 15px/1 var(--v-font); }
+.page__close:hover { color: var(--v-text); background: rgba(255, 255, 255, 0.12); }
+.page__msg { margin: 12px 0 0; padding: 8px 10px; border-radius: 9px; font-size: 13px; color: var(--v-danger); background: color-mix(in oklab, var(--v-danger) 12%, transparent); }
+
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.fact { padding: 10px 12px; border-radius: 10px; background: var(--v-surface); box-shadow: inset 0 0 0 1px var(--v-border); }
+.fact small { display: block; font-size: 11px; color: var(--v-text-3); text-transform: uppercase; letter-spacing: 0.08em; }
+.fact strong { display: block; margin-top: 3px; font-size: 14px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fact--wide { grid-column: 1 / -1; }
+.fact p { margin: 4px 0 0; font-size: 13px; color: var(--v-text-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.price { font-size: 22px !important; color: var(--v-accent-hi); }
+
+.form { display: grid; gap: 10px; }
+.form textarea.v-input { height: 76px; padding-top: 8px; resize: none; }
+.form__hint { margin: 0; font-size: 12px; color: var(--v-text-3); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.actions .v-btn { flex: 1; }
+.note { margin: 12px 0 0; font-size: 12.5px; color: var(--v-warning); }
+
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }

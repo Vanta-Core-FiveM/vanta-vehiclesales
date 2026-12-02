@@ -1,22 +1,38 @@
 Config = Config or {}
 
-Config.UseTarget = GetConvar('UseTarget', 'false') == 'true'
+-- vanta-target interactions (on by default; `setr UseTarget false` in server.cfg for [E] prompts)
+Config.UseTarget = GetConvar('UseTarget', 'true') ~= 'false' and GetResourceState('vanta-target') ~= 'missing'
+
+-- ── Prices and money ───────────────────────────────────────────────────────
+Config.Price = {
+    min = 500,                 -- lowest asking price
+    max = 2500000,             -- highest asking price
+    maxOfShopPrice = 3.0,      -- and at most this many times the vehicle's shop price (0 = no limit)
+}
+Config.SellerShare = 0.77      -- the seller gets this share of the price; the lot keeps the rest
+Config.PayAccounts = { 'bank', 'cash' } -- the buyer pays from the first of these that has enough
+Config.AllowFinanced = false   -- may a car that still has finance owing (balance > 0) be listed?
+Config.SellBack = { enabled = true, share = 0.5 } -- sell straight to the lot for this share of the shop price
+Config.MaxListingsPerPlayer = 3
+Config.DescriptionLength = 300
+
+-- ── Distances (checked on the server) ──────────────────────────────────────
+Config.SellDistance = 6.0      -- from the sell point, while driving the car
+Config.ViewDistance = 6.0      -- from a car on display, to see its contract or buy it
+
+-- The seller gets a text (vanta-phone) when their car is sold
+Config.TextSeller = true
+Config.LotNumber = 'Used Car Lot'
+
+-- While a car is on the lot, its player_vehicles row belongs to this (not a real citizen id), so no garage,
+-- phone or depot shows it to anyone. It's given to the buyer, or back to the seller.
+Config.LotOwner = 'vanta-vehiclesales'
 
 Config.Zones = {
     ['SandyOccasions'] = {
-        BusinessName = "Vehicle Sales Contract - Larry's Vehicle Sales",
-        SellVehicle = vector4(1235.61, 2733.44, 37.4, 0.42),
-        BuyVehicle = vector4(1213.31, 2735.4, 38.27, 182.5),
-
-        PolyZone = {
-            vector2(1338.3748779297, 2645.0153808594),
-            vector2(1098.9381103516, 2621.7487792969),
-            vector2(1117.9478759766, 2822.0729980469),
-            vector2(1370.98828125, 2859.197265625)
-        },
-        MinZ = 36.0,
-        MaxZ = 64.0,
-
+        BusinessName = "Larry's Vehicle Sales",
+        SellVehicle = vector4(1235.61, 2733.44, 37.4, 0.42),    -- drive here to sell
+        BuyVehicle = vector4(1213.31, 2735.4, 38.27, 182.5),    -- bought (or taken back) cars appear here
         VehicleSpots = {
             vector4(1237.07, 2699, 38.27, 1.5),
             vector4(1232.98, 2698.92, 38.27, 2.5),

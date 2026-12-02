@@ -1,36 +1,37 @@
 fx_version 'cerulean'
 game 'gta5'
 lua54 'yes'
-author 'Kakarot'
-description 'Allows players to set their vehicles on display for sale to other players'
-version '1.5.0'
+name 'vanta-vehiclesales'
+author 'Vanta Core (based on qb-vehiclesales by Kakarot)'
+description 'Player used car lots for Vanta Core: listings, prices, sales and payouts all checked by the server'
+version '2.0.0'
+repository 'https://github.com/Vanta-Core-FiveM/vanta-vehiclesales'
+
+provide 'qb-vehiclesales'
 
 shared_scripts {
-    'config.lua',
-    '@qb-core/shared/locale.lua',
+    '@vanta-core/shared/locale.lua',
     'locales/en.lua',
-    'locales/*.lua'
+    'config.lua',
 }
 
-client_scripts {
-    '@PolyZone/client.lua',
-    '@PolyZone/BoxZone.lua',
-    '@PolyZone/EntityZone.lua',
-    '@PolyZone/CircleZone.lua',
-    '@PolyZone/ComboZone.lua',
-    'client.lua'
-}
 server_scripts {
     '@oxmysql/lib/MySQL.lua',
-    'server.lua'
+    'server/main.lua',
 }
+client_script 'client/main.lua'
 
-ui_page 'html/ui.html'
+ui_page 'html/index.html'
 
 files {
-    'html/logo.svg',
-    'html/ui.css',
-    'html/ui.html',
-    'html/vue.min.js',
-    'html/ui.js',
+    'html/index.html',
+    'html/vanta.css',
+    'html/sales.css',
+    'html/app.js',
+}
+
+dependencies {
+    'vanta-core',
+    'oxmysql',
+    'vanta-garages', -- owns player_vehicles
 }
